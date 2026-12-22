@@ -1,0 +1,48 @@
+{
+  "name": "@local/dsh-temporary-chat",
+  "version": "1.1.1",
+  "private": true,
+  "description": "Open a temporary conversation in the right sidebar beside the main conversation, optionally reusing its context.",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "README.md",
+    "icon.svg"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-client-ui-sidechat": ">=0.2.3-alpha.3 <0.4.0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-client-ui-sidechat": {
+      "optional": true
+    }
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+    }
+  }
+}

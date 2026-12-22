@@ -1,0 +1,16 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="temporary-chat-bubble" x1="7" y1="7.5" x2="29" y2="27.5" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#70C7F7"/>
+      <stop offset="1" stop-color="#5164E8"/>
+    </linearGradient>
+    <mask id="temporary-chat-clock-cutout">
+      <rect width="36" height="36" fill="white"/>
+      <circle cx="27" cy="25.5" r="6.1" fill="black"/>
+    </mask>
+  </defs>
+  <path d="M10 7.5h16a4.5 4.5 0 0 1 4.5 4.5v8a4.5 4.5 0 0 1-4.5 4.5h-6.2L13 29.6v-5.1h-3A4.5 4.5 0 0 1 5.5 20v-8A4.5 4.5 0 0 1 10 7.5Z" fill="url(#temporary-chat-bubble)" mask="url(#temporary-chat-clock-cutout)"/>
+  <path d="M12.8 14.4h10.4M12.8 18.6h6.4" stroke="white" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="27" cy="25.5" r="4.6" fill="#EDF9FF" stroke="#3548C8" stroke-width="1.8"/>
+  <path d="M27 23.2v2.7l1.8 1" stroke="#3548C8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

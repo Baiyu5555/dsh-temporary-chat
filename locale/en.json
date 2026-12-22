@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Temporary chat",
+    "description": "Click Temporary chat on the right sidebar's Start page, then choose Use main conversation context or Start fresh. The temporary chat opens in the right sidebar beside the main conversation, and its messages never enter the main conversation's context. It is saved on this device but stays out of the ordinary conversation list, and can be reopened from the same entry or the Switch temporary chat control inside it. The official Side chat plugin must be enabled."
+  }
+}
