@@ -3,6 +3,21 @@
   "version": "1.1.1",
   "private": true,
   "description": "Open a temporary conversation in the right sidebar beside the main conversation, optionally reusing its context.",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "temporary-chat",
+    "sidebar"
+  ],
+  "homepage": "https://github.com/Baiyu5555/dsh-temporary-chat#readme",
+  "bugs": {
+    "url": "https://github.com/Baiyu5555/dsh-temporary-chat/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Baiyu5555/dsh-temporary-chat.git"
+  },
   "type": "module",
   "exports": {
     ".": "./index.js",
@@ -17,6 +32,8 @@
     "cordis.patch.yml",
     "locale/*.json",
     "README.md",
+    "CHANGELOG.md",
+    "docs/images/*.png",
     "icon.svg"
   ],
   "engines": {

@@ -1,38 +1,111 @@
 # 临时对话 · Temporary chat
 
-为 DeepSeek Harness 的 Web / Desktop 界面增加右侧边栏临时对话。临时对话与主对话并排显示，同时保持上下文隔离。
+**在 DeepSeek Harness 的右侧边栏，与主对话并排开一条独立对话。**
 
-## 使用
+临时对话适合「想基于当前内容继续追问，又不想打断主对话」的场景：左侧主对话保持原位，右侧临时对话有自己的输入框和会话记录。你可以选择复制主对话已有的上下文，也可以完全从空白开始。
 
-1. 打开任意主对话并展开右侧边栏（「开始」引导页）。
-2. 在引导页点击 **临时对话**。如果右侧栏当前停在其他标签，可点击标签栏的添加/引导入口打开引导页；也可以从已有临时对话里的 **切换临时对话** 按钮回到这里。
-3. 在页面里选择起始上下文：
-   - **沿用主对话上下文**：从主对话当前已完成的内容分叉，作为临时对话的起点。
-   - **全新上下文**：不携带主对话历史，从空白开始。
-4. 临时对话会在右侧边栏打开，左侧主对话保持原位，可同时查看和继续两边。再次打开「临时对话」入口，可看到并重新打开、新增或归档该主对话下的临时对话；临时对话里的提示条会标明当前使用的上下文模式，其中的 **切换临时对话** 按钮可直接回到入口。
+> **快速开始：** 从 [最新 Release](https://github.com/Baiyu5555/dsh-temporary-chat/releases/latest) 下载安装 → 启用后打开右侧边栏的「开始」页 → 点击 **临时对话**。详见[下载与安装](#下载与安装)。
 
-## 行为
+## 界面预览
 
-- 临时对话创建为 `origin: side` 的独立会话：选择「沿用主对话上下文」时使用 DSH 内置的会话分叉；选择「全新上下文」时由插件 Host 端创建一个不带继承事件的空白 side 会话。右侧的对话区使用官方 `@deepseek-ai/dsh-client-ui-sidechat` 提供的侧栏对话页签和嵌入式聊天视图。
-- 它不会进入左侧普通会话列表；后续消息只记录在临时对话自己的会话日志中，不会写回主对话。
-- 选择「沿用主对话上下文」时，复制的是主对话当时已完成的对话前缀；之后两边各自独立。
-- 临时对话会保存在 DSH 的会话存储里，可以从同一入口再次打开；归档后的会话不再显示在该入口列表中。
-- 主对话暂时没有已完成的一轮内容时，「沿用主对话上下文」会提示等待回复完成或改用「全新上下文」；「全新上下文」不要求主对话已有消息。
-- 入口列表里的归档按钮会把对应的临时对话从列表中移除（使用 DSH 的会话归档功能）；正在回复中的临时对话不会被强制停止，而是提示等待回复结束后再归档。归档成功后会显示确认信息。已经打开在右侧栏标签里的对话不会被自动关闭。
-- 与 `dsh-notify-me` 等回复完成通知配合时：如果点击通知把临时对话当作普通会话切到了主区域，插件会自动把主对话切回来，并在原来的右侧栏标签中恢复这条临时对话；临时对话正在右侧栏可见时，插件会确认其最新回复已读，让任务栏上的未读角标及时清除。
+### 1. 从右侧边栏进入
 
-## 安装
+在右侧边栏的「开始」页点击 **临时对话**。如果右侧栏不在「开始」页，点击标签栏的 `+` 回到引导页。
 
-本插件是一个本地 bundle 目录。通过 DSH 的 **插件 → 添加插件** 选择该目录，或在具备 `plugin_manager` 工具的环境中直接安装该目录即可。
+![右侧边栏开始页里的临时对话卡片](docs/images/01-guide.png)
 
-## 兼容性
+### 2. 选择起始上下文
 
-针对 DSH `0.3.0-rc.4` 编写。界面使用宿主主题变量与中英双语字典，不依赖第三方 UI 包。
+- **沿用主对话上下文**：把主对话截至目前已完成的对话内容复制为起点，两边之后各自独立。
+- **全新上下文**：不携带主对话的任何历史，从空白开始。
 
-右侧对话视图依赖并已在以下组合上验证：DSH `0.3.0-rc.4` + `@deepseek-ai/dsh-client-ui-sidechat@0.2.3-alpha.3` + `dsh-notify-me@1.28.15`。其他环境请先安装并启用侧边对话插件，例如：
+同一个入口还会列出此主对话下保存的临时对话，可以重新打开或归档。
+
+![临时对话选择页，包含沿用上下文、全新上下文和已保存的临时对话](docs/images/02-context.png)
+
+### 3. 左侧主对话，右侧临时对话
+
+下图为布局示意：临时对话固定在右侧边栏，不会替换、也不会写入左侧主对话。
+
+![主对话与临时对话并排显示的布局示意](docs/images/03-side-by-side.png)
+
+## 下载与安装
+
+### 环境要求
+
+- DeepSeek Harness `0.3.0-rc.4`（Web / Desktop）。
+- 官方侧边对话插件 [`@deepseek-ai/dsh-client-ui-sidechat`](https://www.npmjs.com/package/@deepseek-ai/dsh-client-ui-sidechat) `0.2.3-alpha.3` 已安装并启用。右侧的临时对话聊天界面由它提供。
+
+如果还没有安装这个依赖，可以使用 DSH CLI（把 `<profile>` 换成你的 profile 名，例如 `desktop` 或 `web`）：
 
 ```sh
 dsh plugin --profile <profile> add @deepseek-ai/dsh-client-ui-sidechat@0.2.3-alpha.3
 ```
 
-也可在已安装 Better Sidebar 的右侧「侧边对话」页面按提示一键安装启用。若未启用该插件，插件的「临时对话」入口仍会出现，但页面会提示需要先启用侧边对话，而不会创建对话。
+### 方式一：在 DSH 界面安装
+
+1. 打开 [Releases](https://github.com/Baiyu5555/dsh-temporary-chat/releases/latest)，在 **Assets** 中下载 `dsh-temporary-chat-1.1.1.tgz`，或者下载 **Source code (zip)**。
+2. 解压下载的文件。压缩包里的插件目录中应该能看到 `package.json`、`index.js`、`client.js` 等文件。
+3. 在 DSH 左侧打开 **插件** → **添加插件**，选择解压后的插件目录。
+4. 确认 **临时对话** 已启用，然后展开右侧边栏，在「开始」页使用。
+
+### 方式二：使用 DSH CLI 安装
+
+在终端中执行下面任意一种：
+
+```sh
+# 直接从 GitHub 安装
+dsh plugin --profile <profile> add https://github.com/Baiyu5555/dsh-temporary-chat
+
+# 或者先下载 Release 里的 dsh-temporary-chat-1.1.1.tgz，再安装本地压缩包
+dsh plugin --profile <profile> add ./dsh-temporary-chat-1.1.1.tgz
+```
+
+也可以先 `git clone https://github.com/Baiyu5555/dsh-temporary-chat.git`，再执行 `dsh plugin --profile <profile> add ./dsh-temporary-chat`。
+
+> 首次安装后如果右侧边栏没有显示新的页面，请按 DSH 的提示刷新页面或重启。官方侧边对话插件未启用时，临时对话入口仍会显示，但页面会提示需要先启用它。
+
+## 使用
+
+1. 打开任意主对话并展开右侧边栏，在「开始」页点击 **临时对话**。
+2. 选择 **沿用主对话上下文** 或 **全新上下文**。
+3. 临时对话会在右侧边栏打开，左侧主对话保持原位；两边可以同时查看、分别输入。
+4. 临时对话提示条里的 **切换临时对话** 按钮会打开入口，可再次新建，或重新打开、归档已保存的临时对话。
+5. 主对话还没有已完成的一轮内容时，「沿用主对话上下文」会提示稍候或改用「全新上下文」；「全新上下文」不要求主对话已有消息。
+
+## 行为与边界
+
+- 临时对话是 `origin: side` 的独立会话。选择「沿用主对话上下文」时使用 DSH 内置的会话分叉；选择「全新上下文」时创建一个不带继承事件的空白会话。
+- 它不会进入左侧普通会话列表，后续消息只保存在自己的会话日志中，不会写回主对话。
+- 「沿用主对话上下文」复制的是开始时刻已经完成的对话前缀；之后两边各自独立。
+- 临时对话保存在 DSH 的会话存储中，可从同一入口重新打开。归档后会从入口列表中移除。
+- 归档不会强制停止正在回复的临时对话；请等待回复结束后再试。归档成功会显示确认信息。已经打开在右侧栏标签里的对话不会被自动关闭。
+- 与 [`dsh-notify-me`](https://www.npmjs.com/package/dsh-notify-me) 等回复完成通知配合时：如果点击通知把临时对话错误地切到了主区域，插件会自动把主对话切回来，并在原来的右侧栏标签中恢复临时对话；临时对话在右侧栏可见时，会将其最新回复标记为已读，使任务栏角标及时清除。
+- 临时对话的右侧聊天界面由官方侧边对话插件提供。如果它不可用，入口页会说明原因，不会创建会话。
+
+## 兼容性
+
+- 已在以下组合上验证：DSH `0.3.0-rc.4` + `@deepseek-ai/dsh-client-ui-sidechat@0.2.3-alpha.3` + `dsh-notify-me@1.28.15`。
+- `dsh-notify-me` 是可选的通知搭配，不安装也不影响临时对话本身。
+- 不依赖 Better Sidebar。
+
+## English quick start
+
+**Temporary chat** adds an independent conversation to the DeepSeek Harness right sidebar, beside the main conversation. Keep the main thread untouched while you branch off with **the current context** or a **fresh context**. Both conversations keep their own history and composer.
+
+**Requirements:** DeepSeek Harness `0.3.0-rc.4` and the official `@deepseek-ai/dsh-client-ui-sidechat@0.2.3-alpha.3` plugin installed and enabled.
+
+**Install with the DSH CLI:**
+
+```sh
+dsh plugin --profile <profile> add @deepseek-ai/dsh-client-ui-sidechat@0.2.3-alpha.3
+dsh plugin --profile <profile> add https://github.com/Baiyu5555/dsh-temporary-chat
+```
+
+You can also download `dsh-temporary-chat-1.1.1.tgz` from the [latest release](https://github.com/Baiyu5555/dsh-temporary-chat/releases/latest) and add it with `dsh plugin --profile <profile> add ./dsh-temporary-chat-1.1.1.tgz`, or extract the source archive and choose the extracted folder under **Plugins → Add plugin** in DSH.
+
+**Use it:** open a main conversation → open the right sidebar and its **Start** page → click **Temporary chat** → choose **Use main conversation context** or **Start fresh**. The temporary chat opens in a right-sidebar tab while the main conversation stays on the left.
+
+## 反馈
+
+欢迎在 [GitHub Issues](https://github.com/Baiyu5555/dsh-temporary-chat/issues) 反馈问题或建议。
