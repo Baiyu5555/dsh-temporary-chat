@@ -44,7 +44,7 @@ dsh plugin --profile <profile> add @deepseek-ai/dsh-client-ui-sidechat@0.2.3-alp
 
 ### 方式一：在 DSH 界面安装
 
-1. 打开 [Releases](https://github.com/Baiyu5555/dsh-temporary-chat/releases/latest)，在 **Assets** 中下载 `dsh-temporary-chat-1.1.1.tgz`，或者下载 **Source code (zip)**。
+1. 打开 [Releases](https://github.com/Baiyu5555/dsh-temporary-chat/releases/latest)，在 **Assets** 中下载 `dsh-temporary-chat-1.1.2.tgz`，或者下载 **Source code (zip)**。
 2. 解压下载的文件。压缩包里的插件目录中应该能看到 `package.json`、`index.js`、`client.js` 等文件。
 3. 在 DSH 左侧打开 **插件** → **添加插件**，选择解压后的插件目录。
 4. 确认 **临时对话** 已启用，然后展开右侧边栏，在「开始」页使用。
@@ -57,8 +57,8 @@ dsh plugin --profile <profile> add @deepseek-ai/dsh-client-ui-sidechat@0.2.3-alp
 # 直接从 GitHub 安装
 dsh plugin --profile <profile> add https://github.com/Baiyu5555/dsh-temporary-chat
 
-# 或者先下载 Release 里的 dsh-temporary-chat-1.1.1.tgz，再安装本地压缩包
-dsh plugin --profile <profile> add ./dsh-temporary-chat-1.1.1.tgz
+# 或者先下载 Release 里的 dsh-temporary-chat-1.1.2.tgz，再安装本地压缩包
+dsh plugin --profile <profile> add ./dsh-temporary-chat-1.1.2.tgz
 ```
 
 也可以先 `git clone https://github.com/Baiyu5555/dsh-temporary-chat.git`，再执行 `dsh plugin --profile <profile> add ./dsh-temporary-chat`。
@@ -79,6 +79,7 @@ dsh plugin --profile <profile> add ./dsh-temporary-chat-1.1.1.tgz
 - 它不会进入左侧普通会话列表，后续消息只保存在自己的会话日志中，不会写回主对话。
 - 「沿用主对话上下文」复制的是开始时刻已经完成的对话前缀；之后两边各自独立。
 - 临时对话保存在 DSH 的会话存储中，可从同一入口重新打开。归档后会从入口列表中移除。
+- 全新的空白临时对话不会占用工作区的「新会话」名额；旧版本遗留的空白临时对话会在插件加载时自动从工作区成员关系中移除，对话本身仍会保留。
 - 归档不会强制停止正在回复的临时对话；请等待回复结束后再试。归档成功会显示确认信息。已经打开在右侧栏标签里的对话不会被自动关闭。
 - 与 [`dsh-notify-me`](https://www.npmjs.com/package/dsh-notify-me) 等回复完成通知配合时：如果点击通知把临时对话错误地切到了主区域，插件会自动把主对话切回来，并在原来的右侧栏标签中恢复临时对话；临时对话在右侧栏可见时，会将其最新回复标记为已读，使任务栏角标及时清除。
 - 临时对话的右侧聊天界面由官方侧边对话插件提供。如果它不可用，入口页会说明原因，不会创建会话。
@@ -102,7 +103,7 @@ dsh plugin --profile <profile> add @deepseek-ai/dsh-client-ui-sidechat@0.2.3-alp
 dsh plugin --profile <profile> add https://github.com/Baiyu5555/dsh-temporary-chat
 ```
 
-You can also download `dsh-temporary-chat-1.1.1.tgz` from the [latest release](https://github.com/Baiyu5555/dsh-temporary-chat/releases/latest) and add it with `dsh plugin --profile <profile> add ./dsh-temporary-chat-1.1.1.tgz`, or extract the source archive and choose the extracted folder under **Plugins → Add plugin** in DSH.
+You can also download `dsh-temporary-chat-1.1.2.tgz` from the [latest release](https://github.com/Baiyu5555/dsh-temporary-chat/releases/latest) and add it with `dsh plugin --profile <profile> add ./dsh-temporary-chat-1.1.2.tgz`, or extract the source archive and choose the extracted folder under **Plugins → Add plugin** in DSH.
 
 **Use it:** open a main conversation → open the right sidebar and its **Start** page → click **Temporary chat** → choose **Use main conversation context** or **Start fresh**. The temporary chat opens in a right-sidebar tab while the main conversation stays on the left.
 

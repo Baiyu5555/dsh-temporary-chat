@@ -72,17 +72,6 @@ function agentOptions(ctx) {
   }
 }
 
-async function attachToSourceWorkspace(ctx, childId, sourceId, cwd) {
-  const registry = ctx.get('workspaceRegistry')
-  if (registry === undefined) return true
-  const workspaces = registry.list()
-  const workspace = workspaces.find((item) => item.sessionIds.includes(sourceId))
-    ?? workspaces.find((item) => item.path === cwd)
-  if (workspace === undefined) return true
-  await workspace.attachSession(childId)
-  return true
-}
-
 async function renameSession(ctx, childId, title) {
   if (typeof title !== 'string' || title.trim() === '') return
   try {
@@ -161,13 +150,46 @@ async function createFresh(ctx, sourceId, title) {
   })
   const actualId = handle.agent.id
 
-  try {
-    await attachToSourceWorkspace(ctx, actualId, sourceId, cwd)
-  } catch (error) {
-    ctx.logger?.warn?.(`temporary-chat: created "${actualId}" but could not attach its workspace: ${String(error)}`)
-  }
   await renameSession(ctx, actualId, title)
   return { sessionId: actualId, mode: 'fresh' }
+}
+
+/**
+ * Blank temporary chats must not belong to a Workspace: DSH's New Session
+ * reuses the first blank Workspace member, so a hidden side-origin blank
+ * makes a normal new conversation vanish into a hidden row. Older versions
+ * attached fresh temporary chats, so release any of those leftovers on load.
+ */
+async function releaseBlankSideChats(ctx) {
+  const controller = ctx.get('sessionController')
+  const registry = ctx.get('workspaceRegistry')
+  if (controller === undefined || registry === undefined || typeof controller.list !== 'function') return
+  const abort = new AbortController()
+  try {
+    const visible = await controller.list({}, abort.signal)
+    const blanks = new Set()
+    for (const item of visible.items) {
+      if (item && item.origin === 'side' && item.blank === true) blanks.add(item.sessionId)
+    }
+    if (blanks.size === 0) return
+    let released = 0
+    for (const workspace of registry.list()) {
+      for (const sessionId of workspace.sessionIds) {
+        if (!blanks.has(sessionId)) continue
+        try {
+          await workspace.detachSession(sessionId)
+          released += 1
+        } catch (error) {
+          ctx.logger?.warn?.(`temporary-chat: could not release blank side chat "${sessionId}" from its workspace: ${String(error)}`)
+        }
+      }
+    }
+    if (released > 0) {
+      ctx.logger?.info?.(`temporary-chat: released ${released} blank side chat(s) from workspace membership`)
+    }
+  } catch (error) {
+    ctx.logger?.warn?.(`temporary-chat: could not inspect blank side chats: ${String(error)}`)
+  }
 }
 
 async function createTemporaryChat(ctx, body) {
@@ -200,6 +222,19 @@ export function apply(ctx) {
     const connection = providerCtx.connection
     const call = connection.admit
     admit = (req) => admitted(call.call(connection, req))
+  })
+
+  ctx.inject(['sessionController', 'workspaceRegistry'], (serviceCtx) => {
+    serviceCtx.effect(() => {
+      let disposed = false
+      const timer = setTimeout(() => {
+        if (!disposed) void releaseBlankSideChats(ctx)
+      }, 0)
+      return () => {
+        disposed = true
+        clearTimeout(timer)
+      }
+    }, 'temporary-chat: release legacy blank side chats from workspaces')
   })
 
   ctx.effect(() => ctx.webServer.register({
