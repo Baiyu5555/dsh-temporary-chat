@@ -33,7 +33,7 @@
 
 ### 环境要求
 
-- DeepSeek Harness `0.3.0-rc.4`（Web / Desktop）。
+- DeepSeek Harness `0.4.0-rc.1`（Web / Desktop）。
 - 官方侧边对话插件 [`@deepseek-ai/dsh-client-ui-sidechat`](https://www.npmjs.com/package/@deepseek-ai/dsh-client-ui-sidechat) `0.2.3-alpha.3` 已安装并启用。右侧的临时对话聊天界面由它提供。
 
 如果还没有安装这个依赖，可以使用 DSH CLI（把 `<profile>` 换成你的 profile 名，例如 `desktop` 或 `web`）：
@@ -44,7 +44,7 @@ dsh plugin --profile <profile> add @deepseek-ai/dsh-client-ui-sidechat@0.2.3-alp
 
 ### 方式一：在 DSH 界面安装
 
-1. 打开 [Releases](https://github.com/Baiyu5555/dsh-temporary-chat/releases/latest)，在 **Assets** 中下载 `dsh-temporary-chat-1.1.2.tgz`，或者下载 **Source code (zip)**。
+1. 打开 [Releases](https://github.com/Baiyu5555/dsh-temporary-chat/releases/latest)，在 **Assets** 中下载 `dsh-temporary-chat-1.1.3.tgz`，或者下载 **Source code (zip)**。
 2. 解压下载的文件。压缩包里的插件目录中应该能看到 `package.json`、`index.js`、`client.js` 等文件。
 3. 在 DSH 左侧打开 **插件** → **添加插件**，选择解压后的插件目录。
 4. 确认 **临时对话** 已启用，然后展开右侧边栏，在「开始」页使用。
@@ -57,8 +57,8 @@ dsh plugin --profile <profile> add @deepseek-ai/dsh-client-ui-sidechat@0.2.3-alp
 # 直接从 GitHub 安装
 dsh plugin --profile <profile> add https://github.com/Baiyu5555/dsh-temporary-chat
 
-# 或者先下载 Release 里的 dsh-temporary-chat-1.1.2.tgz，再安装本地压缩包
-dsh plugin --profile <profile> add ./dsh-temporary-chat-1.1.2.tgz
+# 或者先下载 Release 里的 dsh-temporary-chat-1.1.3.tgz，再安装本地压缩包
+dsh plugin --profile <profile> add ./dsh-temporary-chat-1.1.3.tgz
 ```
 
 也可以先 `git clone https://github.com/Baiyu5555/dsh-temporary-chat.git`，再执行 `dsh plugin --profile <profile> add ./dsh-temporary-chat`。
@@ -86,7 +86,7 @@ dsh plugin --profile <profile> add ./dsh-temporary-chat-1.1.2.tgz
 
 ## 兼容性
 
-- 已在以下组合上验证：DSH `0.3.0-rc.4` + `@deepseek-ai/dsh-client-ui-sidechat@0.2.3-alpha.3` + `dsh-notify-me@1.28.15`。
+- 已在以下组合上验证：DSH `0.4.0-rc.1` + `@deepseek-ai/dsh-client-ui-sidechat@0.2.3-alpha.3` + `dsh-notify-me@1.28.19`。
 - `dsh-notify-me` 是可选的通知搭配，不安装也不影响临时对话本身。
 - 不依赖 Better Sidebar。
 
@@ -94,7 +94,7 @@ dsh plugin --profile <profile> add ./dsh-temporary-chat-1.1.2.tgz
 
 **Temporary chat** adds an independent conversation to the DeepSeek Harness right sidebar, beside the main conversation. Keep the main thread untouched while you branch off with **the current context** or a **fresh context**. Both conversations keep their own history and composer.
 
-**Requirements:** DeepSeek Harness `0.3.0-rc.4` and the official `@deepseek-ai/dsh-client-ui-sidechat@0.2.3-alpha.3` plugin installed and enabled.
+**Requirements:** DeepSeek Harness `0.4.0-rc.1` and the official `@deepseek-ai/dsh-client-ui-sidechat@0.2.3-alpha.3` plugin installed and enabled.
 
 **Install with the DSH CLI:**
 
@@ -103,7 +103,7 @@ dsh plugin --profile <profile> add @deepseek-ai/dsh-client-ui-sidechat@0.2.3-alp
 dsh plugin --profile <profile> add https://github.com/Baiyu5555/dsh-temporary-chat
 ```
 
-You can also download `dsh-temporary-chat-1.1.2.tgz` from the [latest release](https://github.com/Baiyu5555/dsh-temporary-chat/releases/latest) and add it with `dsh plugin --profile <profile> add ./dsh-temporary-chat-1.1.2.tgz`, or extract the source archive and choose the extracted folder under **Plugins → Add plugin** in DSH.
+You can also download `dsh-temporary-chat-1.1.3.tgz` from the [latest release](https://github.com/Baiyu5555/dsh-temporary-chat/releases/latest) and add it with `dsh plugin --profile <profile> add ./dsh-temporary-chat-1.1.3.tgz`, or extract the source archive and choose the extracted folder under **Plugins → Add plugin** in DSH.
 
 **Use it:** open a main conversation → open the right sidebar and its **Start** page → click **Temporary chat** → choose **Use main conversation context** or **Start fresh**. The temporary chat opens in a right-sidebar tab while the main conversation stays on the left.
 

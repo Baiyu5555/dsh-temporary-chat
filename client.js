@@ -590,7 +590,7 @@ window.__ModuleLoader__.load({
 
     function lookupSessionStatus(ctx) {
       try {
-        const direct = ctx.get('uiSession.sessionStatus')
+        const direct = ctx.get('uiSession:sessionStatus')
         if (direct && typeof direct.mark === 'function') return direct
       } catch (_error) {
         // Fall through to the service's older nested shape.

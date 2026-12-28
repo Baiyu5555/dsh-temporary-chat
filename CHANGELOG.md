@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.1.3 — 2026-12-28
+
+### 适配
+
+- 适配 DSH `0.4.0-rc.1`：更新 `engines.dsh` 兼容范围。
+- 按 `v0.4.0-alpha.1` 的 Cordis 关联服务键迁移，使用 `connection:authentication` 和 `uiSession:sessionStatus`。
+
 ## v1.1.2 — 2026-12-23
 
 ### 修复

@@ -218,7 +218,7 @@ export function apply(ctx) {
   // its trust or token policy here.
   let admit
   const admitted = (verdict) => !(verdict !== null && typeof verdict === 'object' && 'rejection' in verdict)
-  ctx.inject(['connection.authentication'], (providerCtx) => {
+  ctx.inject(['connection:authentication'], (providerCtx) => {
     const connection = providerCtx.connection
     const call = connection.admit
     admit = (req) => admitted(call.call(connection, req))
